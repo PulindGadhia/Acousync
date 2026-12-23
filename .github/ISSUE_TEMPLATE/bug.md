@@ -1,17 +1,18 @@
 ---
-name: Playback or installation issue
-about: Report a problem with Acousync for Mac
+name: Installation or playback issue
+about: Report an Acousync problem on Windows or macOS
 title: "[Beta] "
 ---
-<!-- Public report. Remove personal details, serial numbers and device IDs. -->
-**Acousync version, Mac chip and macOS version**
+<!-- This report is public. Omit personal recordings, serial numbers, account names and device IDs. -->
 
-**Speakers and connection types**
+**Acousync release and operating system** (include Windows version or Mac chip and macOS version)
 
-**Source, mode and calibration status**
+**Speakers, connection types and microphone**
+
+**Source and settings** (Online or Offline, listening mode, and Capture from on Windows)
 
 **Steps to reproduce**
 
-**Expected and actual behavior**
+**Expected and actual behavior** (include the exact error if available)
 
-**Last measured spread, if available**
+**Last measured spread, if available** (include whether a speaker reconnected)
