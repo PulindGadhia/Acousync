@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/acousync-live.gif" width="100%" alt="Acousync — Play one song through up to eight speakers on Windows or Mac. The dashboard’s CD player animates beside a spinning record.">
+  <img src="assets/acousync-live.gif" width="100%" alt="Acousync — Play one song through multiple speakers on Windows or Mac. The dashboard’s CD player animates beside a spinning record.">
 </p>
 
 <p align="center">
@@ -16,7 +16,9 @@
 | Play sound from a browser, music player or another supported app. | Import songs, save favorites and play the next track automatically. |
 | Choose **Start System Audio** after calibration. | Choose **Add Music**, select a track and press **Play**. |
 
-**How many speakers?** Select **2–8 outputs** on either desktop app. Your computer must be able to play through them simultaneously. Bluetooth capacity varies with the adapter, drivers and audio profiles. Try two speakers first, then add one at a time.
+**How many speakers can I use?** Acousync is designed to support up to eight audio outputs, subject to hardware and operating-system compatibility. Start with two speakers and add one at a time. The computer must be able to play through every output simultaneously.
+
+We’ve tested groups of two and three outputs on physical hardware. Eight outputs have been tested in a software simulation only. Bluetooth capacity depends on the adapter, drivers and audio profiles.
 
 ## Setup
 
@@ -110,15 +112,24 @@ Stop routing before changing modes. Bluetooth latency may still affect video lip
 
 ## How we built it
 
-The Mac app uses SwiftUI and Core Audio. The Windows app pairs a WebView2 dashboard with a native C engine using WASAPI for Windows audio and Media Foundation for track decoding.
+![Acousync timing simulation. Three waveforms arrive at different times, then align as the slower speakers start earlier.](assets/speaker-sync.gif)
 
-1. **Measure arrival time.** Each speaker plays a known signal. The engine compares the microphone recording with that signal to locate its arrival.
-2. **Align the group.** Relative delays tell the engine how much earlier to schedule slower outputs. It checks the result with additional tones.
-3. **Track drift.** Independent speaker clocks run at slightly different speeds. During playback the engine follows clock readings and makes small timing corrections without repeating calibration tones.
+In this simulation, the laptop takes **12 ms** to produce sound. The wired speaker takes **72 ms** and the Bluetooth speaker **132 ms**. Acousync schedules the wired speaker **60 ms earlier** and the Bluetooth speaker **120 ms earlier** than the laptop so the same beat reaches the microphone together.
 
-![Mac calibration example with two outputs measured 0.431 milliseconds apart](assets/calibration.png)
+1. **Measure.** Each speaker plays a known signal. Acousync finds that signal in the microphone recording to measure when it arrived.
+2. **Align.** The engine adjusts each output’s start time, then plays another round of tones to check the result.
+3. **Track drift.** During playback, Acousync follows the speakers’ independent clocks and makes small timing corrections without repeating test tones.
 
-**Under 2 ms** is the acoustic target at the microphone. The example shows a 0.431 ms spread during one check. The live graph tracks software timing. To measure physical alignment again, pause the music and choose **Run Audible Sync Check**.
+**Under 2 ms** is the acoustic target at the microphone. The live graph shows software timing. To measure sound at your seat again, pause playback and choose **Run Audible Sync Check**.
+
+<details>
+<summary>Engineering notes and eight-output simulation</summary>
+
+The Mac app uses SwiftUI and Core Audio. The Windows app pairs a WebView2 dashboard with a native C engine using WASAPI for audio and Media Foundation for track decoding.
+
+We tested the Windows engine’s timing functions with eight simulated clocks over eight modeled hours. Fixed delays ranged from 12 to 323 ms and clock rates varied from −150 to +200 parts per million. The maximum difference between delay-adjusted playback positions was **0.152 ms** in this model. The simulation did not exercise physical speakers, Bluetooth radios, Windows audio drivers or room acoustics.
+
+</details>
 
 ## Troubleshooting
 
