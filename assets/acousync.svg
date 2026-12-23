@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-label="Acousync — Multiple speakers. One soundtrack.">
+<defs>
+ <linearGradient id="bg" x2="1" y2=".32"><stop stop-color="#1e1224"/><stop offset=".55" stop-color="#49172e"/><stop offset="1" stop-color="#a93815"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffda95"/><stop offset="1" stop-color="#ff6128"/></linearGradient>
+ <path id="wave" d="M560 120H615 Q630 120 640 90T670 120T700 120T730 120T760 120 Q770 120 780 120H851"/>
+ <style>
+ .flow{stroke-dasharray:4 30;animation:travel 2s linear infinite}
+ @keyframes travel{to{stroke-dashoffset:-136}}
+ .pulse{transform-origin:1000px 120px;animation:beat 1.4s ease-in-out infinite alternate}
+ @keyframes beat{to{transform:scaleY(.56)}}
+ @media(prefers-reduced-motion:reduce){.flow,.pulse{animation:none}}
+ </style>
+</defs>
+<rect width="1200" height="240" rx="28" fill="url(#bg)"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
+<text x="52" y="120" fill="white" font-size="80" letter-spacing="-4" font-weight="700">Acousync</text>
+<text x="56" y="168" fill="#ffdbbc" font-size="24">Multiple speakers. One soundtrack.</text>
+</g>
+<g fill="none" stroke-linecap="round">
+<g stroke="#ffe1bd" opacity=".48" stroke-width="2">
+<use xlink:href="#wave"/><path d="M560 48H710 C790 48 781 120 851 120 M560 192H710 C790 192 781 120 851 120 M851 120H909 M1092 120H1150"/>
+</g>
+<g stroke="#ffb56b" stroke-width="5" class="flow">
+<use xlink:href="#wave"/><path d="M560 48H710 C790 48 781 120 851 120 M560 192H710 C790 192 781 120 851 120 M851 120H909 M1092 120H1150"/>
+</g>
+<circle cx="1000" cy="120" r="88" stroke="url(#gold)" stroke-width="5"/>
+<path class="pulse" stroke="white" stroke-width="11" d="M948 111v18 M965 95v50 M982 74v92 M999 87v66 M1016 64v112 M1033 94v52 M1050 111v18"/>
+</g></svg>
