@@ -1,38 +1,59 @@
-<p align="center"><img src="assets/logo.png" width="104" alt="Acousync logo"></p>
-<h1 align="center">Acousync</h1>
-<p align="center"><strong>Multiple speakers. One soundtrack.</strong></p>
-<p align="center">Play the same audio through Bluetooth, wired and built-in speakers from one computer.</p>
 <p align="center">
-  <a href="https://github.com/PulindGadhia/Acousync/releases/download/windows-v1.3.2/Acousync-Windows-Setup.exe"><strong>Download for Windows ↓</strong></a>
-  &nbsp; · &nbsp;
-  <a href="https://github.com/PulindGadhia/Acousync/releases/download/v3.4.0-beta.1/Acousync-3.4.0-beta.1-arm64.dmg"><strong>Download for Mac ↓</strong></a>
-  &nbsp; · &nbsp; <a href="#setup">Setup guide</a>
-  &nbsp; · &nbsp; <a href="https://github.com/PulindGadhia/Acousync/issues/new/choose">Report an issue</a>
+  <img src="assets/acousync-live.gif" width="100%" alt="Acousync — Play one song through up to eight speakers on Windows or Mac. The dashboard’s CD player animates beside a spinning record.">
 </p>
 
-![Three independent audio paths converge into one animated waveform](assets/acousync.svg)
+<p align="center">
+  <strong><a href="https://github.com/PulindGadhia/Acousync/releases/download/windows-v1.3.2/Acousync-Windows-Setup.exe">↓ Download for Windows</a></strong>
+  &nbsp; · &nbsp;
+  <strong><a href="https://github.com/PulindGadhia/Acousync/releases/download/v3.4.0-beta.1/Acousync-3.4.0-beta.1-arm64.dmg">↓ Download for Mac</a></strong>
+</p>
+<p align="center"><a href="#windows">Windows setup</a> &nbsp; · &nbsp; <a href="#macos">Mac setup</a> &nbsp; · &nbsp; <a href="#calibrate-your-group">Calibration</a> &nbsp; · &nbsp; <a href="#troubleshooting">Help</a></p>
 
-Acousync lets you pair a laptop speaker with a Bluetooth speaker or bring speakers from different brands into one group. It uses a microphone to measure when sound reaches your seat, then adjusts playback timing for each output. Use **Online** for browser audio and other apps, or **Offline** for a local music library.
+**Acousync plays the same audio through multiple speakers in sync.** Watch a video through your laptop speakers and a Bluetooth speaker, or play a local playlist across speakers from different brands. Acousync uses your microphone to measure when each speaker reaches your seat and adjusts playback timing for the group.
 
-| Platform | Availability | Requirements |
-| --- | --- | --- |
-| **Windows** | [1.3.2 beta · EXE](https://github.com/PulindGadhia/Acousync/releases/tag/windows-v1.3.2) | Windows 11 x64 recommended, WebView2 and Media Foundation |
-| **macOS** | [3.4 Beta 1 · DMG](https://github.com/PulindGadhia/Acousync/releases/tag/v3.4.0-beta.1) | Apple silicon, macOS 14.2 or later |
-| **Android** | **Coming soon** | No APK or release date yet |
+| Online · System Audio | Offline · Your Library |
+| --- | --- |
+| Play sound from a browser, music player or another supported app. | Import songs, save favorites and play the next track automatically. |
+| Choose **Start System Audio** after calibration. | Choose **Add Music**, select a track and press **Play**. |
 
-**How many speakers can I use?** Both desktop apps support **2–8 selectable outputs** per group. Each output must be available to the operating system at the same time. Your Bluetooth adapter, drivers and audio profiles determine how many wireless speakers can play together. Start with two and add one at a time.
+**How many speakers?** Select **2–8 outputs** on either desktop app. Your computer must be able to play through them simultaneously. Bluetooth capacity varies with the adapter, drivers and audio profiles. Try two speakers first, then add one at a time.
 
 ## Setup
 
-> [!IMPORTANT]
-> These are free beta builds. The Windows installer is unsigned. The Mac app is ad hoc signed and has no Apple notarization. Your operating system may block installation. Keep security protections enabled and stop if a file is blocked or its checksum differs. Download the installer or disk image from Releases. The automatic ZIP and TAR archives contain documentation and artwork.
+| Platform | Free beta | Requirements |
+| --- | --- | --- |
+| [Windows](#windows) | [1.3.2 · EXE](https://github.com/PulindGadhia/Acousync/releases/tag/windows-v1.3.2) | Windows 11 x64 recommended, WebView2 and Media Foundation |
+| [macOS](#macos) | [3.4 Beta 1 · DMG](https://github.com/PulindGadhia/Acousync/releases/tag/v3.4.0-beta.1) | Apple silicon, macOS 14.2 or later |
+| Android | **Coming soon** | No APK or release date yet |
+
+Download the **EXE** or **DMG** from this repository’s [Releases](https://github.com/PulindGadhia/Acousync/releases). The automatic ZIP and TAR archives contain documentation and artwork.
 
 ### Windows
 
-1. Download [Acousync-Windows-Setup.exe](https://github.com/PulindGadhia/Acousync/releases/download/windows-v1.3.2/Acousync-Windows-Setup.exe). Close any running copy of Acousync.
-2. Open Setup, choose your shortcuts, then click **Install → Finish**. If the dashboard cannot load, check the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
-3. Connect your speakers in Windows Sound settings. Open **Acousync Windows** from Start. The first launch highlights the controls. Choose **Quick tour** to replay it.
-4. Follow [Calibrate your group](#calibrate-your-group). For browser audio, start a song, leave **Auto** on and click **Start System Audio**. If several outputs are playing, match **Capture from** to your app’s output in **Volume Mixer**.
+1. **Download** [Acousync-Windows-Setup.exe](https://github.com/PulindGadhia/Acousync/releases/download/windows-v1.3.2/Acousync-Windows-Setup.exe) and the [matching checksum](https://github.com/PulindGadhia/Acousync/releases/download/windows-v1.3.2/Acousync-Windows-Setup.exe.sha256). Close any running copy of Acousync.
+2. **Verify** the file using the PowerShell steps below. Open the installer only if the check passes and you trust the release.
+
+<details>
+<summary>Check the Windows download in PowerShell</summary>
+
+Open PowerShell in the folder containing both files. Keep their original names.
+
+```powershell
+$expected = ((Get-Content .\Acousync-Windows-Setup.exe.sha256 -Raw) -split '\s+')[0]
+(Get-FileHash .\Acousync-Windows-Setup.exe -Algorithm SHA256).Hash -eq $expected
+```
+
+Expect `True`. Stop if the result is `False` or you see an error. A match verifies file integrity against the published checksum. It cannot establish the publisher’s identity.
+</details>
+
+> [!IMPORTANT]
+> **“Windows protected your PC”** may appear because this beta is unsigned. If Microsoft Defender SmartScreen reports an **unrecognized app**, select **More info** to review the filename and publisher. Only if you trust this release, verified the checksum and recognize `Acousync-Windows-Setup.exe`, you can choose **Run anyway** if Windows offers it. Otherwise choose **Don't run**.
+>
+> Stop if Defender detects a threat, the file differs, or Windows or your administrator blocks installation. Keep security protections enabled. [How Microsoft SmartScreen evaluates downloads](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation)
+
+3. **Install** by choosing your shortcuts and clicking **Install → Finish**. Open **Acousync Windows** from Start. If the dashboard fails to load, check the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
+4. **Connect** your speakers in Windows Sound settings. Select them in the Acousync sidebar, confirm the PC microphone and [calibrate your group](#calibrate-your-group). **Quick tour** replays the highlighted walkthrough.
+5. **Play** a song in Chrome. Leave **Auto** on and click **Start System Audio**. If several outputs are active, match **Capture from** to Chrome’s output in **Volume Mixer**.
 
 <details>
 <summary>Windows walkthrough and routing options</summary>
@@ -46,26 +67,11 @@ Acousync lets you pair a laptop speaker with a Bluetooth speaker or bring speake
 
 ### macOS
 
-1. Check **Apple menu → About This Mac** for an M-series chip and macOS 14.2 or later.
-2. [Download the Mac disk image](https://github.com/PulindGadhia/Acousync/releases/download/v3.4.0-beta.1/Acousync-3.4.0-beta.1-arm64.dmg). Open it, drag **Acousync 3.4 Beta** to **Applications**, then eject the image.
-3. Connect your speakers, quit any older version and open Acousync from Applications. Review [Apple’s guidance](https://support.apple.com/en-us/102445) if a security alert appears.
-4. [Calibrate your group](#calibrate-your-group). Choose **Online → Start System Audio**, allow system audio recording when prompted, then play sound in a supported app.
+1. **Check compatibility** in **Apple menu → About This Mac**. You need an M-series chip and macOS 14.2 or later.
+2. **Download** the [Mac disk image](https://github.com/PulindGadhia/Acousync/releases/download/v3.4.0-beta.1/Acousync-3.4.0-beta.1-arm64.dmg) and verify it using the Terminal steps below.
 
 <details>
-<summary>View the Mac dashboard</summary>
-
-![Acousync on macOS showing speakers, listening modes and System Audio](assets/dashboard.png)
-</details>
-
-<details>
-<summary>Verify either download with SHA-256</summary>
-
-**Windows PowerShell** · Save the [Windows checksum](https://github.com/PulindGadhia/Acousync/releases/download/windows-v1.3.2/Acousync-Windows-Setup.exe.sha256) beside the installer and run these commands in that folder.
-
-```powershell
-$expected = ((Get-Content .\Acousync-Windows-Setup.exe.sha256 -Raw) -split '\s+')[0]
-(Get-FileHash .\Acousync-Windows-Setup.exe -Algorithm SHA256).Hash -eq $expected
-```
+<summary>Check the Mac download in Terminal</summary>
 
 **Mac Terminal** · Save the [Mac checksum](https://github.com/PulindGadhia/Acousync/releases/download/v3.4.0-beta.1/Acousync-3.4.0-beta.1-arm64.dmg.sha256) and DMG in Downloads.
 
@@ -74,7 +80,17 @@ cd ~/Downloads
 shasum -a 256 -c Acousync-3.4.0-beta.1-arm64.dmg.sha256
 ```
 
-Expect `True` on Windows or `OK` on Mac. This comparison checks file integrity against the published hash. It cannot independently verify who signed or published the file.
+Look for `OK`. Stop if the check fails.
+</details>
+
+3. **Install** by opening the DMG, dragging **Acousync 3.4 Beta** into **Applications** and ejecting the disk image. Quit older versions before opening the app. This beta is ad hoc signed and has no Apple notarization. Review [Apple’s guidance](https://support.apple.com/en-us/102445) if macOS displays a warning. Stop if the app is blocked or reported as damaged or malicious.
+4. **Connect** your speakers in macOS, select them in Acousync and [calibrate your group](#calibrate-your-group). Allow microphone access for the measurement.
+5. **Play** by choosing **Online → Start System Audio**. Allow system audio recording when prompted, then start audio in a supported app.
+
+<details>
+<summary>View the Mac dashboard</summary>
+
+![Acousync on macOS showing speakers, listening modes and System Audio](assets/dashboard.png)
 </details>
 
 ## Calibrate your group
