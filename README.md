@@ -5,7 +5,7 @@
 <p align="center">
   <strong><a href="https://github.com/PulindGadhia/Acousync/releases/download/windows-v1.3.2/Acousync-Windows-Setup.exe">↓ Download for Windows</a></strong>
   &nbsp; · &nbsp;
-  <strong><a href="https://github.com/PulindGadhia/Acousync/releases/download/v3.4.0-beta.1-guided/Acousync-3.4.0-beta.1-arm64-guided.dmg">↓ Download for Mac</a></strong>
+  <strong><a href="https://github.com/PulindGadhia/Acousync/releases/download/v3.4.0-beta.2/Acousync.dmg">↓ Download for Mac</a></strong>
 </p>
 <p align="center"><a href="#windows">Windows setup</a> &nbsp; · &nbsp; <a href="#macos">Mac setup</a> &nbsp; · &nbsp; <a href="#calibrate-your-group">Calibration</a> &nbsp; · &nbsp; <a href="#troubleshooting">Help</a></p>
 
@@ -25,7 +25,7 @@ We’ve tested groups of two and three outputs on physical hardware. Eight outpu
 | Platform | Free beta | Requirements |
 | --- | --- | --- |
 | [Windows](#windows) | [1.3.2 · EXE](https://github.com/PulindGadhia/Acousync/releases/tag/windows-v1.3.2) | Windows 11 x64 recommended, WebView2 and Media Foundation |
-| [macOS](#macos) | [3.4 Beta 1 · DMG](https://github.com/PulindGadhia/Acousync/releases/tag/v3.4.0-beta.1-guided) | Apple silicon, macOS 14.2 or later |
+| [macOS](#macos) | [3.4 Beta 2 · DMG](https://github.com/PulindGadhia/Acousync/releases/tag/v3.4.0-beta.2) | Apple silicon, macOS 14.2 or later |
 | Android | **Coming soon** | No APK or release date yet |
 
 Download the **EXE** or **DMG** from this repository’s [Releases](https://github.com/PulindGadhia/Acousync/releases). The automatic ZIP and TAR archives contain documentation and artwork.
@@ -70,24 +70,24 @@ Expect `True`. Stop if the result is `False` or you see an error. A match verifi
 ### macOS
 
 1. **Check compatibility** in **Apple menu → About This Mac**. You need an M-series chip and macOS 14.2 or later.
-2. **Download** the [Mac disk image](https://github.com/PulindGadhia/Acousync/releases/download/v3.4.0-beta.1-guided/Acousync-3.4.0-beta.1-arm64-guided.dmg) and verify it using the Terminal steps below.
+2. **Download** the [Mac disk image](https://github.com/PulindGadhia/Acousync/releases/download/v3.4.0-beta.2/Acousync.dmg) and verify it using the Terminal steps below.
 
 <details>
 <summary>Check the Mac download in Terminal</summary>
 
-**Mac Terminal** · Save the [Mac checksum](https://github.com/PulindGadhia/Acousync/releases/download/v3.4.0-beta.1-guided/Acousync-3.4.0-beta.1-arm64-guided.dmg.sha256) and DMG in Downloads.
+**Mac Terminal** · Save the [Mac checksum](https://github.com/PulindGadhia/Acousync/releases/download/v3.4.0-beta.2/Acousync.dmg.sha256) and DMG in Downloads.
 
 ```sh
 cd ~/Downloads
-shasum -a 256 -c Acousync-3.4.0-beta.1-arm64-guided.dmg.sha256
+shasum -a 256 -c Acousync.dmg.sha256
 ```
 
 Look for `OK`. Stop if the check fails.
 </details>
 
-3. **Install** by opening the DMG. Read **01 - Read Me First.pdf** or the plain-text guide. Quit older copies, drag **Acousync 3.4 Beta** to **Applications**, close the guides and eject the disk image. Open the app from **Finder → Applications**. If the app already works, you can keep your existing copy.
-   - If you see **“Acousync 3.4 Beta” Not Opened**, follow [Mac first-launch help](#mac-first-launch-help). This beta is ad hoc signed and has no Apple notarization.
-4. **Connect** your speakers in macOS, select them in Acousync and [calibrate your group](#calibrate-your-group). Allow microphone access for the measurement.
+3. **Install** by opening the DMG. Read **01 - Read Me First.pdf** or the plain-text guide. Quit older copies, drag **Acousync** to **Applications**, close the guides and eject the disk image. Open the app from **Finder → Applications**. If upgrading, launch **Acousync.app** instead of the older, versioned copy.
+   - If you see **“Acousync” Not Opened**, follow [Mac first-launch help](#mac-first-launch-help). This beta is ad hoc signed and has no Apple notarization.
+4. **Follow Quick tour** on first launch. Use **Next**, **Back** or **Skip**. Replay it from the sidebar when idle. Connect your speakers in macOS, select them in Acousync and [calibrate your group](#calibrate-your-group). Allow microphone access for the measurement.
 5. **Play** by choosing **Online → Start System Audio**. Allow system audio recording when prompted, then start audio in a supported app.
 
 <details>
@@ -146,7 +146,7 @@ We tested the Windows engine’s timing functions with eight simulated clocks ov
 If Apple says it **could not verify** Acousync, click **Done**. This build has no Developer ID signature or notarization. Only continue if you trust the release and have [checked the download](#macos). A matching checksum alone cannot establish safety.
 
 1. Open **Apple menu → System Settings → Privacy & Security**. Scroll to **Security**.
-2. Find **Acousync 3.4 Beta**. Select **Open** if shown, then **Open Anyway**. Authenticate and confirm. This exception applies to the app.
+2. Find **Acousync**. Select **Open** if shown, then **Open Anyway**. Authenticate and confirm. This exception applies to the app.
 3. If the option is missing, [Apple says it is available for about an hour](https://support.apple.com/guide/mac-help/mh40617/mac) after a launch attempt. Try opening the verified copy in Applications once more, then check Settings again.
 
 > [!CAUTION]
